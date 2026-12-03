@@ -89,3 +89,12 @@
 .header .brand svg{width:53px;height:36px}
 @media(max-width:680px){.header .brand svg{width:34px;height:26px}}
 @media(max-width:360px){.header .brand svg{width:29px;height:24px}}
+
+/* Scroll motion on the photograph only; existing clipping and layout stay intact. */
+.photo-home .cinematic-photo {
+  transform-origin: center center;
+  transform: translate3d(0, var(--parallax-y, 0%), 0) scale(var(--parallax-scale, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-home .cinematic-photo { transform: none; }
+}

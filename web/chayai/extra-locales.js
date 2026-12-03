@@ -326,9 +326,9 @@ export const extraCatalog = {
     "qvi": "Yuyay shuyu"
   },
   "visualVersion": {
-    "es": "Vista previa · v0.5.1",
-    "en": "Preview · v0.5.1",
-    "qvi": "Yuyay shuyu · v0.5.1"
+    "es": "Vista previa · v0.5.2",
+    "en": "Preview · v0.5.2",
+    "qvi": "Yuyay shuyu · v0.5.2"
   },
   "compareEyebrow": {
     "es": "Del proceso a la experiencia",

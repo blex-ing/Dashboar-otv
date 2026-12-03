@@ -1,3 +1,4 @@
+import './parallax.js';
 import { extraCatalog } from './extra-locales.js';
 // CHAYAI locale catalog; Kichwa is an editorial draft, not community certified.
 const catalog = {
