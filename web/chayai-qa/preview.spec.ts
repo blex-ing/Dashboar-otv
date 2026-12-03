@@ -27,6 +27,7 @@ for (const width of [320,390,768,1440]) {
     await expect(page.getByText('Las imágenes aportadas muestran el proyecto en construcción.',{exact:false})).toBeVisible();
     await page.keyboard.press('Enter');
     await expect(page.locator('.accordion details').first()).not.toHaveAttribute('open','');
+    await page.goto('/');
     await page.emulateMedia({reducedMotion:'reduce'});
     expect(await page.locator('.cinematic-content').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
     expect(errors).toEqual([]); expect(failed).toEqual([]);

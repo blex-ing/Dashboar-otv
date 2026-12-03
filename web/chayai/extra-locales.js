@@ -96,9 +96,9 @@ export const extraCatalog = {
     "qvi": "Ishkay yuyay shuyukuna. Mana fotokunachu, mana llamkaypa planuchu."
   },
   "compareLabel": {
-    "es": "Mostrar más de la visión conceptual",
-    "en": "Reveal more of the conceptual vision",
-    "qvi": "Yuyay shuyuta ashtawan rikuchiy"
+    "es": "Deslizar entre obra y visión conceptual",
+    "en": "Slide between construction and concept",
+    "qvi": "Ruray shuyuta, yuyay shuyuta rikuchiy"
   },
   "compareBefore": {
     "es": "Esquema interpretativo",
