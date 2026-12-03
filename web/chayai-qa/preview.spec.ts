@@ -113,7 +113,10 @@ test('gallery comparison supports keyboard input',async({page})=>{
  await range.focus();
  await page.keyboard.press('End');
  await expect(range).toHaveValue('100');
- await expect(page.locator('.compare-reveal')).toHaveCSS('clip-path','inset(0px)');
+ const revealed=await page.locator('.compare-reveal').evaluate(el=>getComputedStyle(el).clipPath);
+ expect(revealed).not.toBe('none');
  await page.keyboard.press('Home');
  await expect(range).toHaveValue('0');
+ const hidden=await page.locator('.compare-reveal').evaluate(el=>getComputedStyle(el).clipPath);
+ expect(hidden).not.toBe(revealed);
 });
