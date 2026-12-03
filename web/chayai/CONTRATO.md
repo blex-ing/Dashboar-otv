@@ -7,3 +7,6 @@ RF-01 portada; RF-02 significado según publicación; RF-03 visión conceptual; 
 Único cambio de infraestructura: copiar web/chayai a web/dist/chayai durante build. Mantener Worker, CSP, configuración, dashboard y datos existentes intactos. Preview de rama solo, ruta /chayai/index.html. No ejecutar wrangler deploy. Si Cloudflare no devuelve URL, comprobar Workers Builds > Previews. noindex no equivale a control de acceso.
 ## Validación
 Ejecutar npm --prefix web ci y npm --prefix web run check; inspeccionar preview en 320, 390 y 1440 px, enlaces y foco. No afirmar despliegue o pruebas remotas hasta verificarlas. La C gráfica es una reinterpretación pendiente de aprobación; no es el archivo original. Las fotos aportadas no se redistribuyen en la rama hasta confirmar permiso y disponer de transferencia binaria. El proyecto está representado por dibujos conceptuales.
+
+## Registro de preview
+- 2026-12-03: reintento de compilación tras ajustar la configuración de Cloudflare. Sin cambios funcionales ni de producción.
