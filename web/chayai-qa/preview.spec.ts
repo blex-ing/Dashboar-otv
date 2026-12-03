@@ -13,19 +13,20 @@ for (const width of [320,390,768,1440]) {
     await expect(page.getByRole('heading',{level:1})).toHaveText(/El arte.*de llegar/s);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const links=page.locator('a[href*="instagram.com"]');
-    expect(await links.count()).toBe(4);
+    expect(await links.count()).toBe(5);
     for(const link of await links.all()) {
       await expect(link).toHaveAttribute('href',instagram);
       await expect(link).toHaveAttribute('rel','noopener noreferrer');
     }
-    await page.getByRole('navigation').getByRole('link',{name:'La visión'}).click();
-    await expect(page).toHaveURL(/#experiencia$/);
+    await page.getByRole('navigation').getByRole('link',{name:'El proyecto',exact:true}).click();
+    await expect(page).toHaveURL(/\/chayai\/proyecto\/?$/);
+    await page.goto('/chayai/preguntas/');
     const question=page.locator('summary').filter({hasText:'¿CHAYAI ya está abierto?'});
     await question.focus();
     await page.keyboard.press('Enter');
     await expect(page.getByText('Las imágenes aportadas muestran el proyecto en construcción.',{exact:false})).toBeVisible();
     await page.keyboard.press('Enter');
-    await expect(page.locator('details').first()).not.toHaveAttribute('open','');
+    await expect(page.locator('.accordion details').first()).not.toHaveAttribute('open','');
     await page.emulateMedia({reducedMotion:'reduce'});
     expect(await page.locator('.hero-content').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
     expect(errors).toEqual([]); expect(failed).toEqual([]);
@@ -73,4 +74,46 @@ test('explicit language, fallback and switching after deep link',async({page})=>
  await expect(page.locator('html')).toHaveAttribute('lang','qvi');
  await page.goto('/chayai/index.html');
  await expect(page.locator('#chayai-language')).toHaveValue('qvi');
+});
+
+const routes=['esencia','agua-bienestar','naturaleza','proyecto','galeria','preguntas','contacto','aviso-legal','privacidad','cookies','accesibilidad','condiciones'];
+for(const slug of routes){
+ test('direct route '+slug,async({page})=>{
+  const response=await page.goto('/chayai/'+slug+'/');
+  expect(response?.ok()).toBe(true);
+  await expect(page.locator('body')).toHaveAttribute('data-page',slug);
+  await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
+  const selector=page.locator('#chayai-language');
+  await selector.selectOption('en');
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await selector.selectOption('qvi');
+  await expect(page.locator('html')).toHaveAttribute('lang','qvi');
+  if(['aviso-legal','privacidad','cookies','accesibilidad','condiciones'].includes(slug)){
+   await expect(page.locator('.legal-language')).toBeVisible();
+   for(const node of await page.locator('[data-legal-text]').all())await expect(node).toHaveAttribute('lang','es');
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.locator('.brand').click();
+  await expect(page.locator('#chayai-language')).toHaveValue('qvi');
+ });
+}
+test('privacy controls remove language preference',async({page})=>{
+ await page.goto('/chayai/cookies/?lang=en');
+ await page.locator('#chayai-language').selectOption('qvi');
+ await expect(page.locator('#chayai-language')).toHaveValue('qvi');
+ await page.locator('#reset-language').click();
+ await expect(page.locator('html')).toHaveAttribute('lang','es');
+ expect(await page.evaluate(()=>localStorage.getItem('chayai.locale.v1'))).toBeNull();
+ await page.reload();
+ await expect(page.locator('#chayai-language')).toHaveValue('es');
+});
+test('gallery comparison supports keyboard input',async({page})=>{
+ await page.goto('/chayai/galeria/');
+ const range=page.locator('#compare-range');
+ await range.focus();
+ await page.keyboard.press('End');
+ await expect(range).toHaveValue('100');
+ await expect(page.locator('.compare-reveal')).toHaveCSS('clip-path','inset(0px)');
+ await page.keyboard.press('Home');
+ await expect(range).toHaveValue('0');
 });
