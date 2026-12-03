@@ -38,7 +38,14 @@ async function writeIndex(meta) {
   if (!html.includes(original)) throw new Error('No se encuentra la entrada en index.html');
   html = html.replace(original, '<script type="module" src="' + publicPath(jsFile) + '"></script>');
   if (info.cssBundle) html = html.replace('</head>', '  <link rel="stylesheet" href="' + publicPath(info.cssBundle) + '" />\n</head>');
-  await writeFile(path.join(target, 'index.html'), html);
+  // This non-integrable branch presents CHAYAI at the preview root.
+  // Keep the original OTV entry available as a separate build artifact.
+  await writeFile(path.join(target, 'otv.html'), html);
+  const chayai = await readFile('chayai/index.html', 'utf8');
+  const stylesheet = 'href="./chayai.css"';
+  if (!chayai.includes(stylesheet)) throw new Error('CHAYAI stylesheet reference missing');
+  await writeFile(path.join(target, 'index.html'),
+    chayai.replace(stylesheet, 'href="/chayai/chayai.css"'));
 }
 
 if (development) {
@@ -56,5 +63,5 @@ if (development) {
 } else {
   const result = await build(options);
   await writeIndex(result.metafile);
-  console.log('Dashboard OTV compilado sin Vite.');
+  console.log('CHAYAI preview compilada en /; OTV conservado en /otv.html.');
 }
