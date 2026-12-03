@@ -134,5 +134,5 @@ test('v0.5 photography and home comparator',async({page})=>{
  await range.focus();await page.keyboard.press('End');
  await expect(range).toHaveValue('100');
  await page.keyboard.press('Home');await expect(range).toHaveValue('0');
- await expect(page.locator('.site-footer')).toContainText('v0.5.0');
+ await expect(page.locator('.site-footer')).toContainText('v0.5.1');
 });

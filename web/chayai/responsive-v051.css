@@ -1,0 +1,74 @@
+/* v0.5.1 — responsive layout contract, not a visual redesign. */
+.shell{width:100%;min-width:0}
+/* Keep the floating glass header in a real layout row, not a guessed negative margin. */
+.photo-home{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+.photo-home>.header,.photo-home>main{grid-column:1;grid-row:1;min-width:0}
+.photo-home>.header{align-self:start;margin-bottom:0}
+.photo-home>.site-footer{grid-column:1;grid-row:2;min-width:0}
+.header{width:min(calc(100% - 2 * clamp(12px,2vw,30px)),1500px);margin-inline:auto;grid-template-columns:auto minmax(0,1fr) auto}
+.header nav,.header-actions,.header .brand{min-width:0}
+.header nav{flex-wrap:wrap;row-gap:0}
+.header .nav-panel{width:max-content;max-width:calc(100vw - 32px);min-width:min(170px,calc(100vw - 32px))}
+.header .nav-panel a{white-space:normal;overflow-wrap:anywhere}
+.header-actions{flex-wrap:wrap}
+.header-contact{max-width:100%;overflow-wrap:anywhere}
+.cinematic-content{min-width:0}
+.cinematic-hero{padding-top:130px}
+.cinematic-hero h1,.identity-grid h2,.photo-card h2,.project-intro h2,.subhero h1,.footer-layout a{overflow-wrap:anywhere}
+.button{min-width:0}
+.button>[data-i18n]{font-size:inherit;min-width:0;overflow-wrap:anywhere}
+.identity-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.identity-grid>*{min-width:0}
+.photo-card{min-width:0}
+.photo-card-copy{width:100%;padding:clamp(16px,2.4vw,24px)}
+/* Do not let an intrinsic image size or the old 250px minimum height size a grid track. */
+.project-band{grid-template-columns:minmax(0,.84fr) minmax(0,1.15fr) minmax(0,1.15fr)}
+.project-band>*{min-width:0}
+.project-band figure{position:relative;width:100%;max-width:100%;height:auto;min-height:0;aspect-ratio:1.18;align-self:center;margin:0}
+.project-band img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:cover}
+.visual-compare,.photo-compare,.gallery-grid>*{min-width:0;max-width:100%}
+.photo-compare{width:100%}
+.photo-compare .compare-handle{left:clamp(21px,var(--split),calc(100% - 21px))}
+.footer-layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
+.footer-layout>*,.footer-bottom>*{min-width:0}
+.footer-bottom{flex-wrap:wrap}
+.vision-head,.questions,.gallery-grid{min-width:0}
+.vision-head{grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr)}
+.questions{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+.gallery-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.vision-head>*,.questions>*,.essence>*,.project>*{min-width:0}
+.legal-copy p,.editorial-copy p{overflow-wrap:anywhere}
+html{scroll-padding-top:115px}
+@media(max-width:1150px){
+ .header{grid-template-columns:minmax(0,1fr) auto}
+ .header nav{grid-column:1/-1;grid-row:2}
+ .header-actions{grid-column:2;grid-row:1}
+ .cinematic-hero{padding-top:165px}
+ html{scroll-padding-top:155px}
+}
+@media(max-width:1000px){
+ .project-band{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .project-intro{grid-column:1/-1}
+ .project-band figure{aspect-ratio:1.35}
+}
+@media(max-width:680px){
+ .header{width:calc(100% - 16px);grid-template-columns:minmax(0,1fr) auto}
+ .header nav{justify-content:space-between;gap:4px 8px}
+ .header nav a,.header nav summary{min-height:44px}
+ .header .nav-dropdown:nth-of-type(2) .nav-panel{left:50%;transform:translateX(-50%)}
+ .header .nav-dropdown .nav-panel{min-width:145px}
+ .header-actions{flex-wrap:nowrap;gap:5px}
+ .header .brand{white-space:nowrap}
+ .cinematic-hero{padding-top:175px}
+ .identity-grid,.vision-head,.questions,.gallery-grid{grid-template-columns:minmax(0,1fr)}
+ .project-band figure{aspect-ratio:1}
+ .footer-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html{scroll-padding-top:160px}
+}
+@media(max-width:360px){
+ .header{grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}
+ .header .brand{font-size:15px}
+ .header .language-switch select{max-width:95px}
+ .header nav{gap:2px 5px}
+ .cinematic-hero{padding-top:190px}
+}
