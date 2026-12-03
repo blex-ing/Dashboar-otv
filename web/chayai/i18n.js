@@ -1,3 +1,4 @@
+import { extraCatalog } from './extra-locales.js';
 // CHAYAI locale catalog; Kichwa is an editorial draft, not community certified.
 const catalog = {
   "skip": {
@@ -307,6 +308,7 @@ const catalog = {
   }
 };
 const supported = new Set(['es','en','qvi']);
+Object.assign(catalog,extraCatalog);
 const key = 'chayai.locale.v1';
 const select = document.querySelector('#chayai-language');
 const control = document.querySelector('.language-switch');
@@ -316,16 +318,22 @@ function apply(requested, persist=false){
  const locale=supported.has(requested)?requested:'es';
  for(const node of document.querySelectorAll('[data-i18n]')){
    const entry=catalog[node.dataset.i18n]; if(!entry)continue;
-   node.textContent=entry[locale]??entry.es;
+   const language=locale==='qvi'&&node.hasAttribute('data-legal-text')?'es':locale;
+   node.textContent=entry[language]??entry.es;
+   if(node.hasAttribute('data-legal-text'))node.lang=language;
  }
  for(const node of document.querySelectorAll('[data-i18n-attr]')){
    const entry=catalog[node.dataset.i18nAttr]; if(entry)node.setAttribute('aria-label',entry[locale]??entry.es);
  }
  document.documentElement.lang=locale;
- document.title=catalog.title[locale];
+ const pageKey=document.body.dataset.pageTitle;
+ document.title=pageKey&&catalog[pageKey]?catalog[pageKey][locale]+' | CHAYAI':catalog.title[locale];
  document.querySelector('meta[name="description"]').content=catalog.description[locale];
  select.value=locale;
  review.hidden=locale!=='qvi';
+ const legalNote=document.querySelector('.legal-language');if(legalNote)legalNote.hidden=locale!=='qvi';
+ const explicit=new URLSearchParams(location.search).has('lang');
+ for(const a of document.querySelectorAll('a[href^="/"]')){const u=new URL(a.href);if(u.origin!==location.origin)continue;if(explicit)u.searchParams.set('lang',locale);else u.searchParams.delete('lang');a.href=u.pathname+u.search+u.hash;}
  if(persist){try{localStorage.setItem(key,locale)}catch{}}
 }
 const requested=new URLSearchParams(location.search).get('lang');
@@ -340,3 +348,7 @@ select.addEventListener('change',()=>{
    history.replaceState(null,'',url);
  }
 });
+
+const reset=document.querySelector('#reset-language');
+if(reset)reset.addEventListener('click',()=>{try{localStorage.removeItem(key)}catch{}const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);apply('es');const f=document.querySelector('#reset-feedback');f.textContent=catalog.resetDone.es;f.hidden=false;});
+const range=document.querySelector('#compare-range');const reveal=document.querySelector('.compare-reveal');if(range&&reveal){const update=()=>{reveal.style.clipPath='inset(0 '+(100-Number(range.value))+'% 0 0)';};range.addEventListener('input',update);update();}
