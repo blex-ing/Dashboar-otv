@@ -40,7 +40,7 @@ export async function publishChayai(target){
  const plan=section('project shell').match(/<figure class="plan">[\s\S]*?<\/figure>/)?.[0];
  if(!plan)throw Error('Missing plan');
  const figure='<figure class="gallery-art"><div class="gallery-landscape" role="img" aria-label="'+esc(catalog.heroArt.es)+'" data-i18n-attr="heroArt"></div><figcaption>'+tr('heroFig')+'</figcaption></figure>';
- const comparator='<div class="comparison shell"><h2>'+tr('compareTitle')+'</h2><p>'+tr('compareNote')+'</p><div class="compare-visual"><div class="compare-layer compare-base">'+plan+'</div><div class="compare-layer compare-reveal">'+figure+'</div></div><div class="compare-controls"><span>'+tr('compareBefore')+'</span><label class="sr-only" for="compare-range">'+tr('compareLabel')+'</label><input id="compare-range" type="range" min="0" max="100" value="50"><span>'+tr('compareAfter')+'</span></div></div>';
+ const comparator='<div class="comparison shell"><h2>'+tr('compareTitle')+'</h2><p>'+tr('compareNote')+'</p><div class="compare-visual"><div class="compare-layer compare-base">'+plan.replaceAll('id="grid"','id="compare-grid"').replaceAll('url(#grid)','url(#compare-grid)')+'</div><div class="compare-layer compare-reveal">'+figure+'</div></div><div class="compare-controls"><span>'+tr('compareBefore')+'</span><label class="sr-only" for="compare-range">'+tr('compareLabel')+'</label><input id="compare-range" type="range" min="0" max="100" value="50"><span>'+tr('compareAfter')+'</span></div></div>';
  const legalBlocks={
  'aviso-legal':[['legal1Title','legal1Body']],
  'privacidad':[['privacy1Title','privacy1Body'],['privacy2Title','privacy2Body']],
