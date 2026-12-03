@@ -20,7 +20,7 @@ for (const width of [320,390,768,1440]) {
     }
     await page.getByRole('navigation').getByRole('link',{name:'La visión'}).click();
     await expect(page).toHaveURL(/#experiencia$/);
-    const question=page.getByText('¿CHAYAI ya está abierto?',{exact:true});
+    const question=page.locator('summary').filter({hasText:'¿CHAYAI ya está abierto?'});
     await question.focus();
     await page.keyboard.press('Enter');
     await expect(page.getByText('Las imágenes aportadas muestran el proyecto en construcción.',{exact:false})).toBeVisible();
@@ -36,4 +36,41 @@ test('ruta alternativa conserva portada y CSS',async({page})=>{
   await page.goto('/chayai/index.html');
   await expect(page).toHaveTitle(/CHAYAI Resort/);
   await expect(page.locator('.hero')).toHaveCSS('display','grid');
+});
+
+for(const width of [320,390,768,1440]){
+ test('ES EN QVI: selector, persistence, content and viewport '+width, async({page})=>{
+  await page.setViewportSize({width,height:900});
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/');
+  const selector=page.locator('#chayai-language');
+  await expect(selector).toBeVisible();
+  for(const [locale,heading] of [['es','El arte de llegar.'],['en','The art of arriving.'],['qvi','Chayana, sumakmi.']]){
+   await selector.selectOption(locale);
+   await expect(page.locator('html')).toHaveAttribute('lang',locale);
+   await expect(page.locator('h1')).toHaveText(heading,{useInnerText:true});
+   await expect(page.locator('.language-review'))[locale==='qvi'?'toBeVisible':'toBeHidden']();
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+   const links=page.locator('a[href*="instagram.com"]');
+   for(const link of await links.all())await expect(link).toHaveAttribute('href','https://www.instagram.com/chayai__/');
+   await page.reload();
+   await expect(selector).toHaveValue(locale);
+   await expect(page.locator('html')).toHaveAttribute('lang',locale);
+   await page.screenshot({path:test.info().outputPath('chayai-'+locale+'-'+width+'.png'),fullPage:true});
+  }
+  expect(errors).toEqual([]);
+ });
+}
+test('explicit language, fallback and switching after deep link',async({page})=>{
+ await page.goto('/?lang=invalid');
+ await expect(page.locator('html')).toHaveAttribute('lang','es');
+ await page.goto('/?lang=en#proyecto');
+ await expect(page.locator('html')).toHaveAttribute('lang','en');
+ await page.locator('#chayai-language').selectOption('qvi');
+ await expect(page).toHaveURL(/lang=qvi#proyecto$/);
+ await page.reload();
+ await expect(page.locator('html')).toHaveAttribute('lang','qvi');
+ await page.goto('/chayai/index.html');
+ await expect(page.locator('#chayai-language')).toHaveValue('qvi');
 });
