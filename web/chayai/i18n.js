@@ -88,9 +88,9 @@ const catalog = {
     "qvi": "CHAYAI-pa willaypika, Chayai shimi chayanata nin. Yaku, allpa, samaypash kay llamkaypa yuyaymi kan."
   },
   "essenceBody": {
-    "es": "CHAYAI está tomando forma en un terreno de curvas y desniveles. Su identidad nace de ese encuentro entre el entorno y la arquitectura.",
-    "en": "CHAYAI is taking shape on a landscape of curves and slopes. Its identity grows from the meeting of nature and architecture.",
-    "qvi": "CHAYAI-ka patakunapi rurakun. Allpawan ruraykunawan kay llamkay wiñakun."
+    "es": "La idea de CHAYAI nació en 2026 en Otavalo, Ecuador, con el propósito de innovar y con una conexión especial con la cultura indígena de Otavalo.",
+    "en": "The idea for CHAYAI was born in 2026 in Otavalo, Ecuador, with the aim of innovating and a special connection to Otavalo’s Indigenous culture.",
+    "qvi": "CHAYAI-pa yuyayka 2026 watapi Otavalo, Ecuador mamallaktapi kallarirka. Mushuk llamkayta rurayta munanchik, Otavalo runakunapa kawsaywan."
   },
   "word": {
     "es": "llegar / kichwa",
@@ -108,9 +108,9 @@ const catalog = {
     "qvi": "Allpata rikushpa,\nshunkuwan musyay."
   },
   "visionBody": {
-    "es": "Agua, naturaleza y bienestar son los tres hilos de esta propuesta conceptual. Los servicios definitivos aún no se han confirmado.",
-    "en": "Water, nature and wellbeing are the three threads of this concept. The final services have not yet been confirmed.",
-    "qvi": "Yaku, allpa, alli kawsaypash kay yuyaypa kimsa anku kan. Ima ruraykuna kashkata manarak yachanchikchu."
+    "es": "CHAYAI está pensado para todos: familias, parejas y visitantes locales e internacionales. El proyecto contempla restaurante, bar y cafetería; sus detalles se anunciarán más adelante.",
+    "en": "CHAYAI is designed for everyone: families, couples, local and international visitors. A restaurant, bar and café are planned; details will be announced later.",
+    "qvi": "CHAYAI-ka tukuykunapakmi: ayllukuna, kusawan warmi, kaymanta, karumanta shamukkunapash. Restaurante, bar, cafetería rurayta yuyanchik."
   },
   "waterTitle": {
     "es": "Agua en movimiento.",
@@ -123,14 +123,14 @@ const catalog = {
     "qvi": "Yaku shina CHAYAI-pa shuyu rurashkami."
   },
   "natureTitle": {
-    "es": "Naturaleza cercana.",
-    "en": "Close to nature.",
-    "qvi": "Allpawan kushka."
+    "es": "Con vistas al Imbabura.",
+    "en": "Views of Imbabura.",
+    "qvi": "Imbabura urkuta rikuy."
   },
   "natureBody": {
-    "es": "Un paisaje que orienta la forma del proyecto.",
-    "en": "A landscape that guides the shape of the project.",
-    "qvi": "Allpata rikushpa kay llamkayta ruranchik."
+    "es": "Desde CHAYAI, en Otavalo, se puede contemplar el Imbabura, una presencia que conecta el proyecto con el paisaje y la identidad de su entorno.",
+    "en": "From CHAYAI in Otavalo, visitors can look towards Imbabura, connecting the project with its landscape and local identity.",
+    "qvi": "Otavalo CHAYAI-manta Imbabura urkuta rikuna usharin. Kay urkuka ñukanchik allpawan kawsaywan tinkirin."
   },
   "calmTitle": {
     "es": "Tiempo para uno mismo.",
@@ -188,29 +188,29 @@ const catalog = {
     "qvi": "Tukuy muyuykunaka shuk willayta charin."
   },
   "projectBody": {
-    "es": "Las publicaciones compartidas muestran excavaciones, estructuras curvas y trabajos de hormigón en distintos niveles del terreno.",
-    "en": "The shared posts show excavation, curved structures and concrete work on different levels of the site.",
-    "qvi": "Willaykunapi allpata allashkata, muyushka ruraykunata, patakunapi hormigón-wan llamkayta rikunchik."
+    "es": "La construcción comenzó en octubre de 2026. Las publicaciones de CHAYAI muestran excavaciones, estructuras curvas y trabajos de hormigón en distintos niveles del terreno.",
+    "en": "Construction began in October 2026. CHAYAI’s posts show excavation, curved structures and concrete work across different levels of the site.",
+    "qvi": "2026 watapa octubre killapi ruray kallarirka. CHAYAI-pa shuyukunapi allpata allashkata, muyushka ruraykunata, patakunapi hormigón-wan llamkayta rikunchik."
   },
   "stepIdentity": {
-    "es": "La identidad",
-    "en": "The identity",
-    "qvi": "Ñukanchik kawsay"
+    "es": "2026 · Nace la idea",
+    "en": "2026 · The idea begins",
+    "qvi": "2026 · Yuyay kallarirka"
   },
   "stepWater": {
-    "es": "El agua como símbolo.",
-    "en": "Water as a symbol.",
-    "qvi": "Yaku CHAYAI-pa shuyu kan."
+    "es": "Innovar desde Otavalo, con raíces culturales propias.",
+    "en": "Innovating from Otavalo, with local cultural roots.",
+    "qvi": "Otavalomanta mushuk llamkay, ñukanchik kawsaywan."
   },
   "stepBuild": {
-    "es": "La construcción",
-    "en": "Construction",
-    "qvi": "Ruray"
+    "es": "Octubre de 2026 · Construcción",
+    "en": "October 2026 · Construction",
+    "qvi": "2026 octubre · Ruray"
   },
   "stepBuildBody": {
-    "es": "El proyecto empieza a tomar forma.",
-    "en": "The project is beginning to take shape.",
-    "qvi": "Kay llamkayka kallarishka."
+    "es": "Comienzan los trabajos de construcción de CHAYAI.",
+    "en": "Construction work on CHAYAI begins.",
+    "qvi": "CHAYAI-ta ruray kallarirka."
   },
   "stepNext": {
     "es": "Lo que viene",
@@ -293,9 +293,9 @@ const catalog = {
     "qvi": "CHAYAI Resort & Spa — Chayana, sumakmi"
   },
   "description": {
-    "es": "Conoce el concepto y el proceso de construcción de CHAYAI Resort & Spa.",
-    "en": "Discover the concept and construction process of CHAYAI Resort & Spa.",
-    "qvi": "CHAYAI Resort & Spa-pa yuyayta, llamkaytapash riksiy."
+    "es": "CHAYAI Resort & Spa, en construcción en Otavalo, Ecuador, con vistas al Imbabura y raíces en la cultura indígena local.",
+    "en": "CHAYAI Resort & Spa, under construction in Otavalo, Ecuador, with views of Imbabura and roots in local Indigenous culture.",
+    "qvi": "Otavalo, Ecuador mamallaktapi CHAYAI Resort & Spa-ta rurakun. Imbabura urkuta rikuna usharin, Otavalo runakunapa kawsaywan."
   },
   "language": {
     "es": "Idioma",

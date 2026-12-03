@@ -134,5 +134,21 @@ test('v0.5 photography and home comparator',async({page})=>{
  await range.focus();await page.keyboard.press('End');
  await expect(range).toHaveValue('100');
  await page.keyboard.press('Home');await expect(range).toHaveValue('0');
- await expect(page.locator('.site-footer')).toContainText('v0.5.2');
+ await expect(page.locator('.site-footer')).toContainText('v0.5.3');
+});
+
+test('confirmed business content and shared developer credit',async({page})=>{
+ await page.goto('/?lang=es');
+ await expect(page.locator('.cinematic-description')).toContainText('Otavalo');
+ await expect(page.locator('.cinematic-description')).toContainText('Imbabura');
+ await expect(page.locator('.project-intro')).toContainText('octubre');
+ await expect(page.locator('.developer-credit')).toHaveText('ALI-TIO-TECHB©');
+ for(const locale of ['es','en','qvi']){
+  await page.goto('/chayai/agua-bienestar/?lang='+locale);
+  await expect(page.locator('html')).toHaveAttribute('lang',locale);
+  await expect(page.locator('[data-i18n="diningBody"]')).toBeVisible();
+  await expect(page.locator('.developer-credit')).toHaveText('ALI-TIO-TECHB©');
+ }
+ await page.goto('/chayai/preguntas/?lang=es');
+ await expect(page.locator('.accordion details')).toHaveCount(6);
 });

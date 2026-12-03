@@ -111,9 +111,9 @@ export const extraCatalog = {
     "qvi": "Yuyay shuyu"
   },
   "contactIntro": {
-    "es": "Sigue las novedades del proyecto en el perfil de Instagram compartido por la marca. Todavía no disponemos de teléfono, correo, dirección ni horarios confirmados.",
-    "en": "Follow project news on the Instagram profile shared by the brand. We do not yet have a confirmed phone number, email, address or opening hours.",
-    "qvi": "Instagram-pi CHAYAI-pa mushuk willaykunata rikuy. Manarak teléfono, correo, kuska, pachakunata yachanchikchu."
+    "es": "CHAYAI se encuentra en Otavalo, Imbabura, Ecuador. Sigue los avances en Instagram. La dirección exacta, el teléfono, el correo y los horarios aún están pendientes de confirmación.",
+    "en": "CHAYAI is in Otavalo, Imbabura, Ecuador. Follow progress on Instagram. The exact address, phone, email and opening hours remain to be confirmed.",
+    "qvi": "CHAYAI-ka Otavalo, Imbabura, Ecuador mamallaktapi kan. Instagram-pi llamkayta katiy. Kikin kuska, teléfono, correo, pachakunata manarak yachanchikchu."
   },
   "contactNote": {
     "es": "Instagram es un servicio externo; al abrirlo se aplican sus propias condiciones y políticas de privacidad.",
@@ -231,9 +231,9 @@ export const extraCatalog = {
     "qvi": "CHAYAI-ta riksiy"
   },
   "heroNewCopy": {
-    "es": "Un proyecto de bienestar, naturaleza y experiencias memorables, inspirado en el paisaje andino.",
-    "en": "A wellbeing, nature and memorable experiences project inspired by the Andean landscape.",
-    "qvi": "Yaku, allpa, alli kawsay. Urkukunapa yuyaymanta CHAYAI-ta rurakun."
+    "es": "Una nueva visión del bienestar en Otavalo, Ecuador. Naturaleza, innovación y raíces culturales frente al Imbabura.",
+    "en": "A new vision of wellbeing in Otavalo, Ecuador. Nature, innovation and cultural roots with views of Imbabura.",
+    "qvi": "Otavalo, Ecuador mamallaktapi alli kawsaypa mushuk yuyay. Allpa, mushuk llamkay, ñukanchik kawsay, Imbabura urku."
   },
   "heroNewNote": {
     "es": "Visualización conceptual generada · proyecto en desarrollo",
@@ -246,9 +246,9 @@ export const extraCatalog = {
     "qvi": "Chayai: chayana, sumakmi"
   },
   "essenceNewCopy": {
-    "es": "En kichwa, Chayai significa llegar, según la presentación de la marca. Es el encuentro entre el descanso, el bienestar y la naturaleza: un lugar donde la montaña inspira y el agua renueva.",
-    "en": "In Kichwa, Chayai means to arrive, according to the brand’s introduction. A meeting of rest, wellbeing and nature: a place where mountains inspire and water renews.",
-    "qvi": "CHAYAI-pa willaypika Chayai shimi chayanata nin. Kaypika samay, alli kawsay, allpapash tinkirin. Urkukuna yuyayta kun, yakupash mushukyachin."
+    "es": "Chayai significa llegar en kichwa. En Otavalo, la idea nació en 2026 con el propósito de innovar, conectada con la cultura indígena local y el paisaje del Imbabura.",
+    "en": "Chayai means to arrive in Kichwa. The idea began in Otavalo in 2026 with the aim of innovating, connected to local Indigenous culture and the landscape of Imbabura.",
+    "qvi": "Chayai shimi chayanata nin. 2026 watapi Otavalopi yuyay kallarirka, mushuk llamkayta ruraypak, Otavalo runakunapa kawsaywan, Imbabura urkuwan."
   },
   "cardWaterTitle": {
     "es": "Agua y bienestar",
@@ -266,19 +266,19 @@ export const extraCatalog = {
     "qvi": "Allpa"
   },
   "cardNatureText": {
-    "es": "Montañas, vegetación y el paisaje como inspiración de CHAYAI.",
-    "en": "Mountains, greenery and landscape as CHAYAI’s inspiration.",
-    "qvi": "Urkukuna, yurakuna, allpapash CHAYAI-pa yuyaymi."
+    "es": "El Imbabura forma parte del paisaje que se contempla desde CHAYAI, en Otavalo.",
+    "en": "Imbabura is part of the landscape visible from CHAYAI in Otavalo.",
+    "qvi": "Otavalo CHAYAI-manta Imbabura urkuta rikuna usharin."
   },
   "cardExperienceTitle": {
-    "es": "Experiencias conceptuales",
-    "en": "Concept experiences",
-    "qvi": "Kawsaypa yuyaykuna"
+    "es": "Gastronomía y experiencias",
+    "en": "Dining & experiences",
+    "qvi": "Mikuy, kawsay"
   },
   "cardExperienceText": {
-    "es": "Una visión de bienestar y conexión con el entorno. Servicios por confirmar.",
-    "en": "A vision of wellbeing and connection with nature. Services to be confirmed.",
-    "qvi": "Alli kawsayta, allpawan kawsayta yuyanchik. Ima ruraykuna kashkata manarak yachanchikchu."
+    "es": "Restaurante, bar y cafetería previstos. Un proyecto pensado para todos.",
+    "en": "Restaurant, bar and café planned. A project for everyone.",
+    "qvi": "Restaurante, bar, cafetería rurayta yuyanchik. Tukuykunapak llamkaymi."
   },
   "projectNewTitle": {
     "es": "Proyecto en construcción",
@@ -286,9 +286,9 @@ export const extraCatalog = {
     "qvi": "Llamkayka rurakun"
   },
   "projectNewCopy": {
-    "es": "CHAYAI empieza a tomar forma. Las imágenes compartidas por la marca muestran las estructuras curvas y los trabajos de construcción en distintos niveles del terreno.",
-    "en": "CHAYAI is taking shape. Images shared by the brand show curved structures and construction work on different levels of the site.",
-    "qvi": "CHAYAI-ka rurakun. Willay shuyukunapi patakunapi ruraykunata rikunchik."
+    "es": "La idea nació en 2026 y la construcción comenzó en octubre de ese año. En Otavalo, CHAYAI está tomando forma con el propósito de innovar.",
+    "en": "The idea began in 2026 and construction started in October that year. In Otavalo, CHAYAI is taking shape with the aim of innovating.",
+    "qvi": "2026 watapi yuyay kallarirka; octubre killapi ruray kallarirka. Otavalopi CHAYAI-ta rurakun, mushuk llamkayta ruraypak."
   },
   "projectNewLink": {
     "es": "Conoce el avance",
@@ -326,13 +326,58 @@ export const extraCatalog = {
     "qvi": "Yuyay shuyu"
   },
   "visualVersion": {
-    "es": "Vista previa · v0.5.2",
-    "en": "Preview · v0.5.2",
-    "qvi": "Yuyay shuyu · v0.5.2"
+    "es": "Vista previa · v0.5.3",
+    "en": "Preview · v0.5.3",
+    "qvi": "Yuyay shuyu · v0.5.3"
   },
   "compareEyebrow": {
     "es": "Del proceso a la experiencia",
     "en": "From process to experience",
     "qvi": "Ruraymanta yuyayman"
+  },
+  "diningTitle": {
+    "es": "Gastronomía para compartir",
+    "en": "Dining to share",
+    "qvi": "Mikuyta karanakuy"
+  },
+  "diningBody": {
+    "es": "El proyecto contempla restaurante, bar y cafetería, pensados para acompañar la experiencia de familias, parejas y visitantes de todas las procedencias. Los menús, horarios y fechas de apertura se confirmarán más adelante.",
+    "en": "The project plans a restaurant, bar and café to complement the experience for families, couples and visitors from all backgrounds. Menus, hours and opening dates remain to be confirmed.",
+    "qvi": "Restaurante, bar, cafetería rurayta yuyanchik. Ayllukunapak, kusawan warmipak, tukuy shamukkunapak. Mikuykuna, pachakuna, paskarina puncha manarak yachanchikchu."
+  },
+  "faqLocationQ": {
+    "es": "¿Dónde está CHAYAI?",
+    "en": "Where is CHAYAI?",
+    "qvi": "Maypitak CHAYAI kan?"
+  },
+  "faqLocationA": {
+    "es": "En Otavalo, provincia de Imbabura, Ecuador, con vistas al Imbabura. La dirección exacta se comunicará más adelante.",
+    "en": "In Otavalo, Imbabura province, Ecuador, with views of Imbabura. The exact address will be announced later.",
+    "qvi": "Otavalo, Imbabura, Ecuador mamallaktapi. Imbabura urkuta rikuna usharin. Kikin kuskata manarak yachanchikchu."
+  },
+  "faqDiningQ": {
+    "es": "¿Qué servicios de gastronomía están previstos?",
+    "en": "What dining services are planned?",
+    "qvi": "Ima mikuy wasikunata rurayta yuyanchik?"
+  },
+  "faqDiningA": {
+    "es": "Restaurante, bar y cafetería. Son servicios previstos para el proyecto, no disponibles actualmente.",
+    "en": "A restaurant, bar and café. These are planned services, not currently available.",
+    "qvi": "Restaurante, bar, cafetería rurayta yuyanchik. Kunan manarak tiyanchu."
+  },
+  "faqAudienceQ": {
+    "es": "¿A quién está dirigido CHAYAI?",
+    "en": "Who is CHAYAI for?",
+    "qvi": "CHAYAI pipa kan?"
+  },
+  "faqAudienceA": {
+    "es": "A todo tipo de público, incluidas familias, parejas y visitantes de Ecuador y del extranjero.",
+    "en": "Everyone, including families, couples and visitors from Ecuador and abroad.",
+    "qvi": "Tukuykunapakmi: ayllukuna, kusawan warmi, Ecuador-manta, karumanta shamukkunapash."
+  },
+  "locationFooter": {
+    "es": "Otavalo, Imbabura · Ecuador",
+    "en": "Otavalo, Imbabura · Ecuador",
+    "qvi": "Otavalo, Imbabura · Ecuador"
   }
 };
