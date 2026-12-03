@@ -38,7 +38,7 @@ const catalog = {
   "status": {
     "es": "Proyecto en construcción",
     "en": "Project under construction",
-    "qvi": "Llamkayta rurakunchik"
+    "qvi": "Llamkayka rurakun."
   },
   "heroTitle": {
     "es": "El arte\nde llegar.",
@@ -331,4 +331,12 @@ function apply(requested, persist=false){
 const requested=new URLSearchParams(location.search).get('lang');
 apply(requested??saved()??'es');
 control.hidden=false;
-select.addEventListener('change',()=>apply(select.value,true));
+select.addEventListener('change',()=>{
+ apply(select.value,true);
+ // Keep explicit shared links consistent with the new choice, including the fragment.
+ const url=new URL(location.href);
+ if(url.searchParams.has('lang')){
+   url.searchParams.set('lang',select.value);
+   history.replaceState(null,'',url);
+ }
+});
