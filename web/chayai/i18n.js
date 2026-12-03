@@ -325,6 +325,7 @@ function apply(requested, persist=false){
  for(const node of document.querySelectorAll('[data-i18n-attr]')){
    const entry=catalog[node.dataset.i18nAttr]; if(entry)node.setAttribute('aria-label',entry[locale]??entry.es);
  }
+ for(const node of document.querySelectorAll('[data-i18n-alt]')){const entry=catalog[node.dataset.i18nAlt];if(entry)node.alt=entry[locale]??entry.es;}
  document.documentElement.lang=locale;
  const pageKey=document.body.dataset.pageTitle;
  document.title=pageKey&&catalog[pageKey]?catalog[pageKey][locale]+' | CHAYAI':catalog.title[locale];
@@ -351,4 +352,4 @@ select.addEventListener('change',()=>{
 
 const reset=document.querySelector('#reset-language');
 if(reset)reset.addEventListener('click',()=>{try{localStorage.removeItem(key)}catch{}const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);apply('es');const f=document.querySelector('#reset-feedback');f.textContent=catalog.resetDone.es;f.hidden=false;});
-const range=document.querySelector('#compare-range');const reveal=document.querySelector('.compare-reveal');if(range&&reveal){const update=()=>{reveal.style.clipPath='inset(0 '+(100-Number(range.value))+'% 0 0)';};range.addEventListener('input',update);update();}
+const range=document.querySelector('#compare-range');const reveal=document.querySelector('.compare-reveal');if(range&&reveal){const update=()=>{const value=Number(range.value);reveal.style.clipPath=reveal.classList.contains('photo-compare-after')?'inset(0 0 0 '+value+'%)':'inset(0 '+(100-value)+'% 0 0)';range.parentElement.style.setProperty('--split',value+'%');};range.addEventListener('input',update);update();}

@@ -1,4 +1,4 @@
-/* CHAYAI v0.4 shared locale extensions. Legal text in qvi falls back to Spanish and is explicitly tagged. */
+/* ES/EN and provisional Imbabura QVI editorial adaptations. */
 export const extraCatalog = {
   "home": {
     "es": "Inicio",
@@ -199,5 +199,140 @@ export const extraCatalog = {
     "es": "La web es una propuesta de presentación de un proyecto en desarrollo. Las imágenes y esquemas conceptuales no acreditan el estado final, disponibilidad ni características comerciales. No hay reservas, contratación, tarifas ni política de cancelación operativa. No se conceden derechos sobre marcas o materiales de terceros. Los enlaces externos se rigen por sus propias condiciones.",
     "en": "This website is a presentation concept for a project in development. Concept images and diagrams do not establish final status, availability or commercial features. There are no bookings, contracts, rates or operational cancellation policies. No rights to third-party brands or materials are granted. External links have their own terms.",
     "qvi": "La web es una propuesta de presentación de un proyecto en desarrollo. Las imágenes y esquemas conceptuales no acreditan el estado final, disponibilidad ni características comerciales. No hay reservas, contratación, tarifas ni política de cancelación operativa. No se conceden derechos sobre marcas o materiales de terceros. Los enlaces externos se rigen por sus propias condiciones."
+  },
+  "resortNav": {
+    "es": "El resort",
+    "en": "The resort",
+    "qvi": "CHAYAI"
+  },
+  "experienceNav": {
+    "es": "Experiencias",
+    "en": "Experiences",
+    "qvi": "Kawsay"
+  },
+  "galleryNav": {
+    "es": "Galería",
+    "en": "Gallery",
+    "qvi": "Shuyukuna"
+  },
+  "heroProject": {
+    "es": "Descubre el proyecto",
+    "en": "Discover the project",
+    "qvi": "Llamkayta riksiy"
+  },
+  "heroFilm": {
+    "es": "Ver avances",
+    "en": "See progress",
+    "qvi": "Llamkayta rikuy"
+  },
+  "exploreScroll": {
+    "es": "Explora CHAYAI",
+    "en": "Explore CHAYAI",
+    "qvi": "CHAYAI-ta riksiy"
+  },
+  "heroNewCopy": {
+    "es": "Un proyecto de bienestar, naturaleza y experiencias memorables, inspirado en el paisaje andino.",
+    "en": "A wellbeing, nature and memorable experiences project inspired by the Andean landscape.",
+    "qvi": "Yaku, allpa, alli kawsay. Urkukunapa yuyaymanta CHAYAI-ta rurakun."
+  },
+  "heroNewNote": {
+    "es": "Visualización conceptual generada · proyecto en desarrollo",
+    "en": "Generated concept visualization · project in development",
+    "qvi": "Yuyay shuyu · llamkayka rurakun"
+  },
+  "essenceNewTitle": {
+    "es": "Chayai: el arte de llegar",
+    "en": "Chayai: the art of arriving",
+    "qvi": "Chayai: chayana, sumakmi"
+  },
+  "essenceNewCopy": {
+    "es": "En kichwa, Chayai significa llegar, según la presentación de la marca. Es el encuentro entre el descanso, el bienestar y la naturaleza: un lugar donde la montaña inspira y el agua renueva.",
+    "en": "In Kichwa, Chayai means to arrive, according to the brand’s introduction. A meeting of rest, wellbeing and nature: a place where mountains inspire and water renews.",
+    "qvi": "CHAYAI-pa willaypika Chayai shimi chayanata nin. Kaypika samay, alli kawsay, allpapash tinkirin. Urkukuna yuyayta kun, yakupash mushukyachin."
+  },
+  "cardWaterTitle": {
+    "es": "Agua y bienestar",
+    "en": "Water & wellbeing",
+    "qvi": "Yaku, alli kawsay"
+  },
+  "cardWaterText": {
+    "es": "El agua y las formas orgánicas inspiran una visión de descanso y serenidad.",
+    "en": "Water and organic forms inspire a vision of rest and serenity.",
+    "qvi": "Yaku, muyushka ruraykunapash samayta yuyachin."
+  },
+  "cardNatureTitle": {
+    "es": "Naturaleza",
+    "en": "Nature",
+    "qvi": "Allpa"
+  },
+  "cardNatureText": {
+    "es": "Montañas, vegetación y el paisaje como inspiración de CHAYAI.",
+    "en": "Mountains, greenery and landscape as CHAYAI’s inspiration.",
+    "qvi": "Urkukuna, yurakuna, allpapash CHAYAI-pa yuyaymi."
+  },
+  "cardExperienceTitle": {
+    "es": "Experiencias conceptuales",
+    "en": "Concept experiences",
+    "qvi": "Kawsaypa yuyaykuna"
+  },
+  "cardExperienceText": {
+    "es": "Una visión de bienestar y conexión con el entorno. Servicios por confirmar.",
+    "en": "A vision of wellbeing and connection with nature. Services to be confirmed.",
+    "qvi": "Alli kawsayta, allpawan kawsayta yuyanchik. Ima ruraykuna kashkata manarak yachanchikchu."
+  },
+  "projectNewTitle": {
+    "es": "Proyecto en construcción",
+    "en": "Project under construction",
+    "qvi": "Llamkayka rurakun"
+  },
+  "projectNewCopy": {
+    "es": "CHAYAI empieza a tomar forma. Las imágenes compartidas por la marca muestran las estructuras curvas y los trabajos de construcción en distintos niveles del terreno.",
+    "en": "CHAYAI is taking shape. Images shared by the brand show curved structures and construction work on different levels of the site.",
+    "qvi": "CHAYAI-ka rurakun. Willay shuyukunapi patakunapi ruraykunata rikunchik."
+  },
+  "projectNewLink": {
+    "es": "Conoce el avance",
+    "en": "Discover the progress",
+    "qvi": "Llamkayta riksiy"
+  },
+  "photo1Alt": {
+    "es": "Vista aérea de las estructuras en construcción, recorte de una publicación de CHAYAI",
+    "en": "Aerial view of structures under construction, cropped from a CHAYAI post",
+    "qvi": "CHAYAI-pa willay shuyu: patakunapi ruray"
+  },
+  "photo2Alt": {
+    "es": "Detalle de la construcción con el texto de la publicación original",
+    "en": "Construction detail with the original post’s text",
+    "qvi": "CHAYAI-pa ruray shuyu"
+  },
+  "compareNewTitle": {
+    "es": "De la construcción a la experiencia",
+    "en": "From construction to experience",
+    "qvi": "Ruraymanta yuyayman"
+  },
+  "compareNewNote": {
+    "es": "Imagen de obra aportada y visualización conceptual generada; no corresponden al mismo punto de vista ni al resultado definitivo.",
+    "en": "Supplied construction image and generated concept visualization; not the same viewpoint or a confirmed final result.",
+    "qvi": "Ruray shuyuwan yuyay shuyu. Mana shuk kuskamanta rikushkachu, mana tukurishka CHAYAI-chu."
+  },
+  "compareReal": {
+    "es": "Obra · imagen aportada",
+    "en": "Construction · supplied image",
+    "qvi": "Ruray shuyu"
+  },
+  "compareFuture": {
+    "es": "Visión conceptual",
+    "en": "Conceptual vision",
+    "qvi": "Yuyay shuyu"
+  },
+  "visualVersion": {
+    "es": "Vista previa · v0.5.0",
+    "en": "Preview · v0.5.0",
+    "qvi": "Yuyay shuyu · v0.5.0"
+  },
+  "compareEyebrow": {
+    "es": "Del proceso a la experiencia",
+    "en": "From process to experience",
+    "qvi": "Ruraymanta yuyayman"
   }
 };

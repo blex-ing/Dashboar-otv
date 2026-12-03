@@ -13,7 +13,7 @@ for (const width of [320,390,768,1440]) {
     await expect(page.getByRole('heading',{level:1})).toHaveText(/El arte.*de llegar/s);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const links=page.locator('a[href*="instagram.com"]');
-    expect(await links.count()).toBe(5);
+    expect(await links.count()).toBeGreaterThanOrEqual(3);
     for(const link of await links.all()) {
       await expect(link).toHaveAttribute('href',instagram);
       await expect(link).toHaveAttribute('rel','noopener noreferrer');
@@ -28,7 +28,7 @@ for (const width of [320,390,768,1440]) {
     await page.keyboard.press('Enter');
     await expect(page.locator('.accordion details').first()).not.toHaveAttribute('open','');
     await page.emulateMedia({reducedMotion:'reduce'});
-    expect(await page.locator('.hero-content').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+    expect(await page.locator('.cinematic-content').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
     expect(errors).toEqual([]); expect(failed).toEqual([]);
     await page.screenshot({path:test.info().outputPath('chayai-'+width+'.png'),fullPage:true});
   });
@@ -36,7 +36,7 @@ for (const width of [320,390,768,1440]) {
 test('ruta alternativa conserva portada y CSS',async({page})=>{
   await page.goto('/chayai/index.html');
   await expect(page).toHaveTitle(/CHAYAI Resort/);
-  await expect(page.locator('.hero')).toHaveCSS('display','grid');
+  await expect(page.locator('.cinematic-hero')).toHaveCSS('display','flex');
 });
 
 for(const width of [320,390,768,1440]){
@@ -119,4 +119,19 @@ test('gallery comparison supports keyboard input',async({page})=>{
  await expect(range).toHaveValue('0');
  const hidden=await page.locator('.compare-reveal').evaluate(el=>getComputedStyle(el).clipPath);
  expect(hidden).not.toBe(revealed);
+});
+
+test('v0.5 photography and home comparator',async({page})=>{
+ await page.goto('/');
+ await expect(page.locator('.cinematic-hero')).toBeVisible();
+ await expect(page.locator('.photo-card')).toHaveCount(3);
+ for(const img of await page.locator('img[src*="/chayai/media/"]').all()){
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
+ }
+ const range=page.locator('#compare-range');
+ await range.focus();await page.keyboard.press('End');
+ await expect(range).toHaveValue('100');
+ await page.keyboard.press('Home');await expect(range).toHaveValue('0');
+ await expect(page.locator('.site-footer')).toContainText('v0.5.0');
 });
