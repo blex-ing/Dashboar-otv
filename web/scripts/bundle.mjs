@@ -1,5 +1,5 @@
 import { build, context } from 'esbuild';
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import path from 'node:path';
 
 const mode = process.argv[2] ?? 'build';
@@ -9,6 +9,8 @@ const target = path.resolve('dist');
 
 await rm(target, { recursive: true, force: true });
 await mkdir(target, { recursive: true });
+// CHAYAI is an isolated static demo; never merge this branch.
+await cp('chayai', path.join(target, 'chayai'), { recursive: true, filter: source => !source.endsWith('.md') });
 
 const options = {
   entryPoints: ['src/main.tsx'],
