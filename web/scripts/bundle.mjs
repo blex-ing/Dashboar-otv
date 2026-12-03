@@ -1,6 +1,7 @@
 import { build, context } from 'esbuild';
 import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import path from 'node:path';
+import { publishChayai } from './chayai-pages.mjs';
 
 const mode = process.argv[2] ?? 'build';
 if (!['build', 'dev'].includes(mode)) throw new Error('Modo esperado: build o dev');
@@ -41,11 +42,7 @@ async function writeIndex(meta) {
   // This non-integrable branch presents CHAYAI at the preview root.
   // Keep the original OTV entry available as a separate build artifact.
   await writeFile(path.join(target, 'otv.html'), html);
-  const chayai = await readFile('chayai/index.html', 'utf8');
-  const stylesheet = 'href="./chayai.css"';
-  if (!chayai.includes(stylesheet)) throw new Error('CHAYAI stylesheet reference missing');
-  await writeFile(path.join(target, 'index.html'),
-    chayai.replace(stylesheet, 'href="/chayai/chayai.css"'));
+  await publishChayai(target);
 }
 
 if (development) {
