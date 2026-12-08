@@ -10,3 +10,7 @@
 - No habilitar votos sin D1, Turnstile verificado en servidor, control de origen, cookie segura, HMAC y pruebas de concurrencia.
 - No almacenar IP cruda, claves ni información personal real en Git, frontend o logs.
 - Preview y producción usan recursos y secretos separados.
+
+## Procedimiento de ingeniería ALI-TIO-TECH©
+
+Antes de implementar cambios, sigue [el contrato común](documentacion/engineering/CONTRATO.md). Actualiza Floorplan antes/después, conserva pruebas y aplica la política de artefactos.

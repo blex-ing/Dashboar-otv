@@ -1,0 +1,145 @@
+{
+  "$schema": "floorplan/architecture@1",
+  "project": {
+    "name": "Dashboard OTV",
+    "summary": "Observatorio ciudadano, elecciones, perfiles de candidatos, seguridad vial y Worker.",
+    "entrypoints": [
+      "web/src/main.tsx",
+      "worker/index.ts"
+    ]
+  },
+  "audience": "developers",
+  "include": [
+    "code",
+    "config",
+    "data"
+  ],
+  "ignore": [
+    "documentacion/**",
+    "floorplan/**",
+    "floorplan-review/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/*.min.js",
+    "**/.env",
+    "**/.env.*"
+  ],
+  "nodes": [
+    {
+      "id": "web",
+      "label": "Aplicación web",
+      "kind": "ui",
+      "paths": [
+        "web/**"
+      ],
+      "summary": "Aplicación web — ámbito de archivos identificado en el árbol de Dashboard OTV."
+    },
+    {
+      "id": "web.observatory",
+      "label": "Observatorio",
+      "kind": "feature",
+      "paths": [
+        "web/src/observatory/**"
+      ],
+      "summary": "Observatorio — ámbito de archivos identificado en el árbol de Dashboard OTV.",
+      "parent": "web"
+    },
+    {
+      "id": "web.elections",
+      "label": "Elecciones",
+      "kind": "feature",
+      "paths": [
+        "web/src/elections/**",
+        "web/src/candidates/**"
+      ],
+      "summary": "Elecciones — ámbito de archivos identificado en el árbol de Dashboard OTV.",
+      "parent": "web"
+    },
+    {
+      "id": "web.road",
+      "label": "Seguridad vial",
+      "kind": "feature",
+      "paths": [
+        "web/src/road-safety/**"
+      ],
+      "summary": "Seguridad vial — ámbito de archivos identificado en el árbol de Dashboard OTV.",
+      "parent": "web"
+    },
+    {
+      "id": "web.legal",
+      "label": "Páginas legales",
+      "kind": "feature",
+      "paths": [
+        "web/src/legal/**"
+      ],
+      "summary": "Páginas legales — ámbito de archivos identificado en el árbol de Dashboard OTV.",
+      "parent": "web"
+    },
+    {
+      "id": "worker",
+      "label": "Cloudflare Worker",
+      "kind": "service",
+      "paths": [
+        "worker/**"
+      ],
+      "summary": "Cloudflare Worker — ámbito de archivos identificado en el árbol de Dashboard OTV."
+    },
+    {
+      "id": "data",
+      "label": "Datos y contratos",
+      "kind": "data",
+      "paths": [
+        "migrations/**",
+        "shared/**"
+      ],
+      "summary": "Datos y contratos — ámbito de archivos identificado en el árbol de Dashboard OTV."
+    },
+    {
+      "id": "tests",
+      "label": "Pruebas",
+      "kind": "test",
+      "paths": [
+        "tests/**"
+      ],
+      "summary": "Pruebas — ámbito de archivos identificado en el árbol de Dashboard OTV."
+    },
+    {
+      "id": "infra",
+      "label": "Construcción y CI",
+      "kind": "infra",
+      "summary": "Configuración, automatización y archivos de raíz.",
+      "paths": [
+        ".github/**",
+        "wrangler.jsonc",
+        "**"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "node": "web",
+      "title": "Aplicación web",
+      "note": "Aplicación web — ámbito de archivos identificado en el árbol de Dashboard OTV."
+    },
+    {
+      "node": "worker",
+      "title": "Cloudflare Worker",
+      "note": "Cloudflare Worker — ámbito de archivos identificado en el árbol de Dashboard OTV."
+    },
+    {
+      "node": "data",
+      "title": "Datos y contratos",
+      "note": "Datos y contratos — ámbito de archivos identificado en el árbol de Dashboard OTV."
+    },
+    {
+      "node": "tests",
+      "title": "Pruebas",
+      "note": "Pruebas — ámbito de archivos identificado en el árbol de Dashboard OTV."
+    },
+    {
+      "node": "infra",
+      "title": "Construcción y CI",
+      "note": "Configuración, automatización y archivos de raíz."
+    }
+  ]
+}
