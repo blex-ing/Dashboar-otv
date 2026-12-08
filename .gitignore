@@ -7,3 +7,5 @@ web/quality-metrics.json
 !*.example
 test-results/
 playwright-report/
+/floorplan/
+/floorplan-review/

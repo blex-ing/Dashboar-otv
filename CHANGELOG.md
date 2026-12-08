@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1
+
+Estándar de ingeniería con mapa Floorplan generado localmente, validación de arquitectura en CI y retención de artefactos por clase. La limpieza preserva las ejecuciones activas, los artefactos desconocidos y las releases oficiales. Sin cambios en la web pública ni incorporación de la demo CHAYAI.
+
 ## 0.8.0
 
 Integración de la demo E35 del usuario en el Dashboard OTV: diseño documental visual, galería F01–F10 con modal y filtros, carga privada de fotos y JSON, matriz R01–R07, checklist y progreso, seis fuentes documentales y cronología conservada. Imágenes originales de Google Maps solo por importación local; IndexedDB para fotos opt-in, sin cookies ni cambios electorales. Legal actualizado y CI/Visual QA completos sin alterar el baseline.
