@@ -1607,3 +1607,6 @@ main:focus{
 .real-election-dashboard a:focus-visible{outline:2px solid #f3d582;outline-offset:4px}
 @media(max-width:960px){.real-candidate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.real-candidate-grid{grid-template-columns:minmax(0,1fr)}.real-election-hero{min-height:auto}.real-election-hero h1{font-size:2.35rem}}
+
+.footer-signature{display:flex;flex:0 0 100%;min-width:0;justify-content:space-between;gap:.45rem 1rem;line-height:1.55}
+@media (max-width:640px){.footer-signature{flex-direction:column;align-items:center;text-align:center;width:100%}}
