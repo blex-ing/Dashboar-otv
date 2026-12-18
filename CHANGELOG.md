@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2
+
+Firma de desarrollo separada del copyright en el pie, sin cambios de navegación.
+
 ## 0.8.1
 
 Estándar de ingeniería con mapa Floorplan generado localmente, validación de arquitectura en CI y retención de artefactos por clase. La limpieza preserva las ejecuciones activas, los artefactos desconocidos y las releases oficiales. Sin cambios en la web pública ni incorporación de la demo CHAYAI.
