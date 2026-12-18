@@ -24,3 +24,4 @@
 - Estadísticas reales: evolución de apoyos agregados y exportaciones con contexto; nunca mezclar popularidad y veracidad.
 
 Cada entrega pasa por feature/fix → develop → release → master → sincronización, pruebas y notas verificables. Las fases pendientes no se declaran implementadas por existir una interfaz de demostración.
+- v0.8.2: copyright de Dashboard OTV y firma de desarrollo separados en el pie.
